@@ -40,7 +40,7 @@ strong{font-weight:600}
 .box p{font-size:clamp(15px,1.15vw,17px);line-height:1.42;color:var(--gris)}
 
 .grid{display:grid;gap:clamp(14px,1.6vw,22px)}
-.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(6,1fr)}
+.g2{grid-template-columns:repeat(2,1fr);max-width:880px} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(6,1fr)}
 .g5>.box{grid-column:span 2} .g5>.box:nth-child(4){grid-column:2/span 2}
 
 .stat .n{font-family:"GC Epic";font-weight:800;font-size:clamp(34px,3.9vw,54px);line-height:1;text-transform:uppercase;margin-bottom:10px}
@@ -58,6 +58,29 @@ strong{font-weight:600}
 .row.old .step{border-color:#a8a199;color:var(--gris);border-style:dashed}
 .step.hot{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .arr{align-self:center;font-size:22px;color:var(--gris);flex:0 0 auto}
+
+/* ejemplo: tu arte → qué cambié → publicado */
+h2.sm{font-size:clamp(22px,2.9vw,40px)}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(22px,3.2vw,46px);align-items:center}
+.shot{display:flex;flex-direction:column;gap:10px;margin:0}
+.shot .tag{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gris)}
+.shot.pub .tag{color:var(--rojo);font-weight:600}
+.shot{--h:min(46vh,470px)}
+.shot img{height:var(--h);width:auto;aspect-ratio:3/4;display:block;box-shadow:0 14px 38px rgba(18,18,18,.26)}
+.shot.old img{filter:saturate(.72);opacity:.9}
+.shot figcaption{font-size:14px;line-height:1.35;color:var(--gris);max-width:calc(var(--h)*.75)}
+.trio{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:clamp(18px,2.6vw,38px);align-items:center}
+.trio .shot{--h:min(42vh,400px)}
+.trio .tx{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,26px)}
+.shot figcaption b{color:var(--negro);font-weight:600}
+.shot a{color:var(--rojo);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor}
+.ex .tx{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,26px)}
+.pt b{display:block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--rojo);margin-bottom:6px}
+.pt p{font-size:clamp(15px,1.3vw,19px);line-height:1.42}
+.flow.one{max-width:940px}
+.dark .step{border-color:#5b5650;background:rgba(255,250,245,.04);color:var(--hueso)}
+.dark .step.hot{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.dark .arr{color:var(--gris-osc)}
 
 /* pasos numerados */
 .num{font-family:"GC Epic";font-weight:800;font-size:clamp(26px,2.6vw,38px);line-height:1;color:var(--rojo);margin-bottom:12px}
@@ -102,11 +125,17 @@ strong{font-weight:600}
   .in{gap:18px}
   h1{font-size:27px} h2{font-size:23px}
   h1 br,h2 br{display:none}
+  h2.sm{font-size:21px}
+  .ex{grid-template-columns:1fr 1fr;gap:14px;align-items:start} .trio{grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+  .ex .tx,.trio .tx{grid-column:1/-1;order:3;gap:10px}
+  .shot{gap:7px} .shot img{height:auto;width:100%} .shot figcaption{max-width:none;font-size:12px}
+  .trio .shot figcaption{font-size:11px}
+  .shot .tag{font-size:10px;letter-spacing:.1em;white-space:nowrap} .trio .shot .tag{font-size:9px;letter-spacing:.06em}
   .lead{font-size:17px}
   .box{border-width:10px;border-image-width:10px;padding:8px 12px}
   .box h3{margin-bottom:3px} .num{margin-bottom:6px;font-size:24px} .stat .n{font-size:30px;margin-bottom:6px}
   .step{padding:9px 14px;border-radius:11px} .rows{gap:12px}
-  .g3,.g4,.g5{grid-template-columns:1fr;gap:10px}
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr;gap:10px}
   .g5>.box,.g5>.box:nth-child(4){grid-column:auto}
   .row{grid-template-columns:1fr;gap:8px}
   .flow{flex-direction:column;gap:6px} .arr{transform:rotate(90deg);font-size:18px}
@@ -127,7 +156,7 @@ strong{font-weight:600}
     <img class="logo" src="assets/logo-blanco.png" alt="Pro Motion Sport Marketing" width="900" height="183">
     <div class="kicker">Alejo × Pro Motion · Diciembre 2026</div>
     <h1>Una nueva forma <br>de <em>trabajar juntos</em></h1>
-    <p class="lead">Qué cambió en la producción, qué significa para nuestro acuerdo y qué te propongo.</p>
+    <p class="lead">Qué pasó en la Gran Final, qué significa para nuestro acuerdo y qué te propongo.</p>
     <div class="hint"><span class="key">←</span><span class="key">→</span> para avanzar</div>
   </div>
 </section>
@@ -147,20 +176,78 @@ strong{font-weight:600}
   </div>
 </section>
 
-<section class="slide" data-t="Qué cambió">
+<section class="slide" data-t="Qué pasó en la Gran Final">
   <div class="in">
-    <div class="kicker">Qué cambió</div>
-    <h2>La producción diaria <br>ya sale <em>con IA</em></h2>
-    <p class="lead">En la Gran Final de Panamá, todo el contenido gráfico se produjo así.</p>
-    <div class="rows">
-      <div class="row old"><div class="lab">Antes</div>
-        <div class="flow"><div class="step">Brief en Notion</div><div class="arr">→</div><div class="step">Tú diseñas cada pieza</div><div class="arr">→</div><div class="step">Reviso y publico</div></div>
+    <div class="kicker">Qué pasó en la Gran Final</div>
+    <h2>Tus artes cambiaron <br>en plena <em>semana de carrera</em></h2>
+    <div class="grid g2">
+      <div class="box"><h3>El Mercedes se chocó en las prácticas</h3><p>Ya no iba a salir a la carrera. Había que cambiar el auto en los artes.</p></div>
+      <div class="box"><h3>Juan Diego Hernández ya no compitió</h3><p>Había que sacarlo de la escena y quedarme con Tati.</p></div>
+    </div>
+    <p class="note">Sentí que no podía pedírtelo, por los días y el tiempo que me habías pedido. Los adapté yo, con IA, sobre tus archivos.</p>
+  </div>
+</section>
+
+<section class="slide" data-t="Ejemplo 1 · Race Weekend">
+  <div class="in">
+    <div class="kicker">Ejemplo 1</div>
+    <h2 class="sm">Race Weekend pasó a ser Race Day</h2>
+    <div class="ex">
+      <figure class="shot old"><div class="tag">Tu arte · 3 dic</div><img src="assets/ej1-original.jpg" alt="Arte original Race Weekend" width="840" height="1120" loading="lazy"></figure>
+      <div class="tx">
+        <div class="pt"><b>Qué pasó</b><p>El Mercedes quedó fuera por el choque y Juan Diego Hernández ya no iba a correr.</p></div>
+        <div class="pt"><b>Qué cambié</b><p>Reemplacé el auto, saqué a Juan Diego y dejé a Tati. El título pasó a Race Day.</p></div>
+        <div class="pt"><b>Sobre qué</b><p>Tu PSD, con tu composición, tu ciudad y tus capas.</p></div>
       </div>
-      <div class="row now"><div class="lab">Hoy</div>
-        <div class="flow"><div class="step">Brief</div><div class="arr">→</div><div class="step hot">IA sobre tus plantillas y el manual</div><div class="arr">→</div><div class="step">Reviso y publico</div></div>
+      <figure class="shot pub"><div class="tag">Publicado · 5 dic</div><img src="assets/ej1-publicado.jpg" alt="Arte Race Day publicado" width="840" height="1120" loading="lazy">
+        <figcaption><b>@gtchallengedelasamericas</b> · portada del carrusel<br>31.299 visualizaciones · 683 me gusta<br><a href="https://www.instagram.com/p/Dgk_H1xm5sU/" target="_blank" rel="noopener">Ver en Instagram ↗</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="Ejemplo 2 · Race Day de Tati">
+  <div class="in">
+    <div class="kicker">Ejemplo 2</div>
+    <h2 class="sm">El Race Day de Tati Calderón</h2>
+    <div class="ex">
+      <figure class="shot old"><div class="tag">Tu arte · 3 dic</div><img src="assets/ej2-original.jpg" alt="Arte original Race Day de Tatiana Calderón" width="840" height="1120" loading="lazy"></figure>
+      <div class="tx">
+        <div class="pt"><b>Qué pasó</b><p>El auto ya no era ese. Además, la imagen de Tati tenía poca resolución y el casco no estaba bien.</p></div>
+        <div class="pt"><b>Qué cambié</b><p>Puse el auto con el que sí corrió y rehíce a Tati con IA, con su casco.</p></div>
+        <div class="pt"><b>Sobre qué</b><p>Tu formato: los marcos, el reproductor y la tipografía quedaron tal cual.</p></div>
+      </div>
+      <figure class="shot pub"><div class="tag">Publicado · 5 dic</div><img src="assets/ej2-publicado.jpg" alt="Arte Race Day de Tatiana Calderón publicado" width="840" height="1120" loading="lazy">
+        <figcaption><b>@tatacalde7</b> lo publicó en su cuenta<br><a href="https://www.instagram.com/p/DglMg7Sla3t/" target="_blank" rel="noopener">Ver en Instagram ↗</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-t="Lo que aprendí">
+  <div class="in">
+    <div class="kicker">Lo que aprendí</div>
+    <h2>Sin tus editables <br><em>no llegaba</em></h2>
+    <p class="lead">Solo con IA habría sido imposible, o mucho más lento, llegar a ese resultado en plena semana de carrera.</p>
+    <div class="flow one"><div class="step">Tu arte, con editables en orden</div><div class="arr">→</div><div class="step hot">Lo adapto con IA en horas</div><div class="arr">→</div><div class="step">Sale publicado a tiempo</div></div>
+    <p class="note">Por eso no quiero una producción hecha solo con IA. Necesito tu mano, Adobe y tu ojo.</p>
+  </div>
+</section>
+
+<section class="slide" data-t="Lo que hice en tiempo real">
+  <div class="in">
+    <div class="kicker">La otra cara</div>
+    <h2 class="sm">Lo del momento lo hice yo, en <em>tiempo real</em></h2>
+    <div class="trio">
+      <figure class="shot pub"><div class="tag">Récord de pista</div><img src="assets/rt-will-redford.jpg" alt="Arte del récord de pista de Will Redford" width="720" height="960" loading="lazy">
+        <figcaption><b>Will Redford</b><br>18.154 visualizaciones · 536 me gusta<br><a href="https://www.instagram.com/p/Dgg-DIGCEO0/" target="_blank" rel="noopener">Ver en Instagram ↗</a></figcaption></figure>
+      <figure class="shot pub"><div class="tag">Récord de pista</div><img src="assets/rt-danny-formal.jpg" alt="Arte del récord de pista de Danny Formal" width="720" height="960" loading="lazy">
+        <figcaption><b>Danny Formal</b><br>38.783 visualizaciones · 1.026 me gusta<br><a href="https://www.instagram.com/p/DgjYG3gCLHc/" target="_blank" rel="noopener">Ver en Instagram ↗</a></figcaption></figure>
+      <figure class="shot pub"><div class="tag">Locución oficial</div><img src="assets/rt-locutores.jpg" alt="Arte de los locutores oficiales de la Gran Final" width="720" height="960" loading="lazy">
+        <figcaption><b>Diego Mejía y Alfredo Nin</b><br>20.195 visualizaciones · 233 me gusta<br><a href="https://www.instagram.com/p/DglB8kOG5JV/" target="_blank" rel="noopener">Ver en Instagram ↗</a></figcaption></figure>
+      <div class="tx">
+        <div class="pt"><b>Cómo salieron</b><p>Concepto, arte y publicación, bajo mi formato y mientras pasaba la noticia.</p></div>
+        <div class="pt"><b>Qué significa</b><p>Tu mano ya no hace falta en todas las piezas.</p></div>
       </div>
     </div>
-    <p class="mut">La web también: hoy la construyo y la mantengo directamente.</p>
   </div>
 </section>
 
@@ -168,8 +255,8 @@ strong{font-weight:600}
   <div class="in">
     <div class="kicker">Lo que eso significa</div>
     <h2>El pago fijo mensual <br>termina el <em>31 de enero</em></h2>
-    <p class="lead">Ese pago se sostenía en un volumen de piezas de molde que ya no pasa por tus manos. Seguir pagándolo como si existiera no sería honesto contigo ni sano para el negocio.</p>
-    <p class="note">No es por la calidad de tu trabajo. Por eso te lo digo de frente y con tiempo.</p>
+    <p class="lead">Ese pago se sostenía en que cada pieza pasara por tus manos. Hoy tu mano hace falta en menos piezas, pero en las que más pesan. Seguir pagando igual no sería honesto contigo ni sano para el negocio.</p>
+    <p class="note">No es por la calidad de tu trabajo: acabas de ver que sin él no llegaba. Por eso te lo digo de frente y con tiempo.</p>
   </div>
 </section>
 
@@ -178,8 +265,8 @@ strong{font-weight:600}
     <div class="kicker">Lo que no cambia</div>
     <h2>Donde tu criterio <br>sigue marcando la diferencia</h2>
     <div class="grid g5">
+      <div class="box"><h3>Artes madre con editables</h3><p>La pieza principal de cada carrera, por capas y lista para adaptar.</p></div>
       <div class="box"><h3>Identidad y manuales</h3><p>Como el manual de marca 2026.</p></div>
-      <div class="box"><h3>Sistemas de plantillas</h3><p>La línea gráfica de un evento o una temporada.</p></div>
       <div class="box"><h3>Impresos</h3><p>Como el afiche oficial de la Gran Final.</p></div>
       <div class="box"><h3>Aplicaciones físicas</h3><p>Stickers de visera y números, rotulación.</p></div>
       <div class="box"><h3>Dirección de arte</h3><p>Revisión con tu ojo, como hiciste con la web.</p></div>
@@ -194,7 +281,7 @@ strong{font-weight:600}
     <div class="grid g4">
       <div class="box"><div class="num">01</div><h3>Te paso el brief</h3><p>Con alcance, formato y fecha.</p></div>
       <div class="box"><div class="num">02</div><h3>Cotizas</h3><p>Según tu tarifario.</p></div>
-      <div class="box"><div class="num">03</div><h3>Entregas</h3><p>Con los editables.</p></div>
+      <div class="box"><div class="num">03</div><h3>Entregas</h3><p>Con los editables en orden.</p></div>
       <div class="box"><div class="num">04</div><h3>Pago por proyecto</h3><p>Contra factura, al cierre.</p></div>
     </div>
     <p class="note">Serán menos proyectos y más grandes. No puedo prometerte un mínimo mensual, y prefiero decírtelo ahora.</p>
