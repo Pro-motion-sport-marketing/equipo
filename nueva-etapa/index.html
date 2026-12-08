@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Nueva etapa · Pro Motion</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/GCEpicPro-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/ClashDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"GC Epic";src:url(assets/GCEpicPro-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Clash";src:url(assets/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clash";src:url(assets/ClashDisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clash";src:url(assets/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--hueso:#FFFAF5;--creme:#FFEEDE;--negro:#121212;--rojo:#E61E32;--gris:#5b5650;--gris-osc:#b9b2aa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--negro);color:var(--negro);font-family:"Clash",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+
+.track{display:flex;height:100%;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.slide{flex:0 0 100vw;height:100%;overflow-y:auto;padding:9vh 7vw 15vh;display:flex;flex-direction:column;justify-content:center;position:relative;background:var(--hueso) url(assets/tx-crema.webp) center/cover;background-blend-mode:multiply}
+.slide.dark{background:var(--negro) url(assets/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--hueso)}
+.in{max-width:1120px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(22px,3.4vh,38px)}
+
+.kicker{font-weight:400;font-size:clamp(12px,1vw,14px);letter-spacing:.34em;text-transform:uppercase;color:var(--rojo)}
+h1,h2{font-family:"GC Epic","Clash",sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+h1{font-size:clamp(34px,5.6vw,76px)}
+h2{font-size:clamp(28px,4.1vw,56px)}
+h1 em,h2 em{font-style:normal;color:var(--rojo)}
+.lead{font-size:clamp(18px,1.7vw,24px);line-height:1.42;max-width:38em}
+p{font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.mut{color:var(--gris)} .dark .mut{color:var(--gris-osc)}
+strong{font-weight:600}
+
+/* marco dibujado a mano (kit del manual 2026) */
+.box{border:13px solid transparent;border-image:url(assets/marco.webp) 38 / 13px / 5px stretch;padding:clamp(12px,1.5vw,20px) clamp(14px,1.6vw,22px);background:rgba(255,250,245,.72);background-clip:padding-box}
+.box:nth-child(odd){transform:rotate(-.35deg)} .box:nth-child(even){transform:rotate(.3deg)}
+.box h3{font-weight:600;font-size:clamp(17px,1.45vw,21px);line-height:1.2;margin-bottom:6px}
+.box p{font-size:clamp(15px,1.15vw,17px);line-height:1.42;color:var(--gris)}
+
+.grid{display:grid;gap:clamp(14px,1.6vw,22px)}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(6,1fr)}
+.g5>.box{grid-column:span 2} .g5>.box:nth-child(4){grid-column:2/span 2}
+
+.stat .n{font-family:"GC Epic";font-weight:800;font-size:clamp(34px,3.9vw,54px);line-height:1;text-transform:uppercase;margin-bottom:10px}
+.stat .n.r{color:var(--rojo)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px}
+.chip{border:1.5px solid var(--negro);border-radius:999px;padding:6px 14px;font-size:clamp(13px,1vw,15px);font-weight:500}
+
+/* antes / hoy */
+.rows{display:grid;gap:clamp(14px,2vh,22px)}
+.row{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center}
+.row .lab{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.row.now .lab{color:var(--rojo);font-weight:600}
+.flow{display:flex;align-items:stretch;gap:12px}
+.step{flex:1;border:1.5px solid var(--negro);border-radius:14px;padding:14px 16px;font-size:clamp(15px,1.2vw,18px);line-height:1.3;font-weight:500;display:flex;align-items:center;background:rgba(255,250,245,.6)}
+.row.old .step{border-color:#a8a199;color:var(--gris);border-style:dashed}
+.step.hot{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.arr{align-self:center;font-size:22px;color:var(--gris);flex:0 0 auto}
+
+/* pasos numerados */
+.num{font-family:"GC Epic";font-weight:800;font-size:clamp(26px,2.6vw,38px);line-height:1;color:var(--rojo);margin-bottom:12px}
+
+/* nota franca */
+.note{border-left:4px solid var(--rojo);padding:4px 0 4px 18px;font-size:clamp(16px,1.35vw,20px);line-height:1.45;max-width:40em}
+
+/* línea de tiempo */
+.time{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:6px}
+.time:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:#4a4641}
+.t{padding:0 24px 0 0;position:relative}
+.t i{display:block;width:20px;height:20px;border-radius:50%;background:var(--negro);border:2px solid var(--hueso);margin-bottom:20px;position:relative}
+.t.end i{background:var(--rojo);border-color:var(--rojo)}
+.t b{display:block;font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gris-osc);margin-bottom:10px}
+.t.end b{color:var(--rojo)}
+.t h3{font-weight:600;font-size:clamp(19px,1.8vw,26px);line-height:1.2;margin-bottom:8px}
+.t p{color:var(--gris-osc);font-size:clamp(15px,1.15vw,17px)}
+
+.qs{display:grid;gap:14px;max-width:44em}
+.qs p{font-size:clamp(18px,1.7vw,24px);line-height:1.35;padding-left:26px;position:relative}
+.qs p:before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--rojo)}
+
+.logo{height:clamp(30px,3.4vw,44px);width:auto;align-self:flex-start}
+.hint{font-size:14px;color:var(--gris-osc);display:flex;align-items:center;gap:10px}
+.key{border:1px solid #4a4641;border-radius:6px;padding:2px 9px;color:var(--hueso)}
+
+/* barra inferior */
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;z-index:10;background:rgba(18,18,18,.94);color:var(--hueso)}
+.count{font-size:13px;letter-spacing:.12em;min-width:150px;color:var(--gris-osc)}
+.count b{color:var(--hueso);font-weight:500;margin-right:10px}
+.dots{display:flex;gap:6px;justify-content:center;flex:1}
+.dot{height:8px;width:8px;border-radius:99px;background:#4a4641;border:0;cursor:pointer;transition:.3s;padding:0}
+.dot.on{width:28px;background:var(--rojo)}
+.navb{display:flex;gap:8px;min-width:150px;justify-content:flex-end}
+.navb button{width:44px;height:44px;border-radius:50%;border:1.5px solid #4a4641;background:none;cursor:pointer;font-size:18px;display:grid;place-items:center;transition:.2s}
+.navb button:hover{border-color:var(--hueso)}
+.navb button:disabled{opacity:.3;cursor:default}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--rojo);z-index:11;transition:width .5s}
+
+@media (max-width:900px){
+  .slide{padding:44px 16px 104px;justify-content:flex-start}
+  .in{gap:18px}
+  h1{font-size:27px} h2{font-size:23px}
+  h1 br,h2 br{display:none}
+  .lead{font-size:17px}
+  .box{border-width:10px;border-image-width:10px;padding:8px 12px}
+  .box h3{margin-bottom:3px} .num{margin-bottom:6px;font-size:24px} .stat .n{font-size:30px;margin-bottom:6px}
+  .step{padding:9px 14px;border-radius:11px} .rows{gap:12px}
+  .g3,.g4,.g5{grid-template-columns:1fr;gap:10px}
+  .g5>.box,.g5>.box:nth-child(4){grid-column:auto}
+  .row{grid-template-columns:1fr;gap:8px}
+  .flow{flex-direction:column;gap:6px} .arr{transform:rotate(90deg);font-size:18px}
+  .time{grid-template-columns:1fr;gap:22px} .time:before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .t{padding:0 0 0 38px} .t i{position:absolute;left:0;top:0;margin:0}
+  .count{min-width:0} .count span{display:none} .navb{min-width:0} .bar{padding:10px 12px}
+  .dot{width:6px;height:6px} .dot.on{width:18px}
+}
+@media print{html,body{overflow:visible;height:auto}.track{display:block;transform:none!important}.slide{height:auto;min-height:100vh;page-break-after:always}.bar,.prog{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="track" id="track">
+
+<section class="slide dark" data-t="Portada">
+  <div class="in">
+    <img class="logo" src="assets/logo-blanco.png" alt="Pro Motion Sport Marketing" width="900" height="183">
+    <div class="kicker">Alejo × Pro Motion · Diciembre 2026</div>
+    <h1>Una nueva forma <br>de <em>trabajar juntos</em></h1>
+    <p class="lead">Qué cambió en la producción, qué significa para nuestro acuerdo y qué te propongo.</p>
+    <div class="hint"><span class="key">←</span><span class="key">→</span> para avanzar</div>
+  </div>
+</section>
+
+<section class="slide" data-t="Lo que construimos">
+  <div class="in">
+    <div class="kicker">Primero, lo que construimos</div>
+    <h2>Tu trabajo es la base <br>de lo que hoy hacemos</h2>
+    <div class="grid g3">
+      <div class="box stat"><div class="n r">198</div><h3>Tareas de diseño</h3><p>Registradas en Notion desde mayo.</p></div>
+      <div class="box stat"><div class="n">Manual</div><h3>Identidad de Pro Motion 2026</h3><p>El manual de marca y el brand kit para medios digitales.</p></div>
+      <div class="box stat"><div class="n">Web</div><h3>Revisión completa en Figma</h3><p>Con las reglas de tipografía que hoy usa todo el sitio.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip">GT Challenge</span><span class="chip">THOR Kitchen</span><span class="chip">iGlace</span><span class="chip">HiHeat</span><span class="chip">Recovery</span><span class="chip">OX Sport</span><span class="chip">Diego Serrano</span><span class="chip">Martín Navas</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="Qué cambió">
+  <div class="in">
+    <div class="kicker">Qué cambió</div>
+    <h2>La producción diaria <br>ya sale <em>con IA</em></h2>
+    <p class="lead">En la Gran Final de Panamá, todo el contenido gráfico se produjo así.</p>
+    <div class="rows">
+      <div class="row old"><div class="lab">Antes</div>
+        <div class="flow"><div class="step">Brief en Notion</div><div class="arr">→</div><div class="step">Tú diseñas cada pieza</div><div class="arr">→</div><div class="step">Reviso y publico</div></div>
+      </div>
+      <div class="row now"><div class="lab">Hoy</div>
+        <div class="flow"><div class="step">Brief</div><div class="arr">→</div><div class="step hot">IA sobre tus plantillas y el manual</div><div class="arr">→</div><div class="step">Reviso y publico</div></div>
+      </div>
+    </div>
+    <p class="mut">La web también: hoy la construyo y la mantengo directamente.</p>
+  </div>
+</section>
+
+<section class="slide dark" data-t="Lo que significa">
+  <div class="in">
+    <div class="kicker">Lo que eso significa</div>
+    <h2>El pago fijo mensual <br>termina el <em>31 de enero</em></h2>
+    <p class="lead">Ese pago se sostenía en un volumen de piezas de molde que ya no pasa por tus manos. Seguir pagándolo como si existiera no sería honesto contigo ni sano para el negocio.</p>
+    <p class="note">No es por la calidad de tu trabajo. Por eso te lo digo de frente y con tiempo.</p>
+  </div>
+</section>
+
+<section class="slide" data-t="Lo que no cambia">
+  <div class="in">
+    <div class="kicker">Lo que no cambia</div>
+    <h2>Donde tu criterio <br>sigue marcando la diferencia</h2>
+    <div class="grid g5">
+      <div class="box"><h3>Identidad y manuales</h3><p>Como el manual de marca 2026.</p></div>
+      <div class="box"><h3>Sistemas de plantillas</h3><p>La línea gráfica de un evento o una temporada.</p></div>
+      <div class="box"><h3>Impresos</h3><p>Como el afiche oficial de la Gran Final.</p></div>
+      <div class="box"><h3>Aplicaciones físicas</h3><p>Stickers de visera y números, rotulación.</p></div>
+      <div class="box"><h3>Dirección de arte</h3><p>Revisión con tu ojo, como hiciste con la web.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="La propuesta">
+  <div class="in">
+    <div class="kicker">La propuesta</div>
+    <h2>Trabajar <br><em>por proyecto</em></h2>
+    <div class="grid g4">
+      <div class="box"><div class="num">01</div><h3>Te paso el brief</h3><p>Con alcance, formato y fecha.</p></div>
+      <div class="box"><div class="num">02</div><h3>Cotizas</h3><p>Según tu tarifario.</p></div>
+      <div class="box"><div class="num">03</div><h3>Entregas</h3><p>Con los editables.</p></div>
+      <div class="box"><div class="num">04</div><h3>Pago por proyecto</h3><p>Contra factura, al cierre.</p></div>
+    </div>
+    <p class="note">Serán menos proyectos y más grandes. No puedo prometerte un mínimo mensual, y prefiero decírtelo ahora.</p>
+  </div>
+</section>
+
+<section class="slide" data-t="Lo que te pido">
+  <div class="in">
+    <div class="kicker">Lo que te pido</div>
+    <h2>Tres cosas <br>para arrancar bien</h2>
+    <div class="grid g3">
+      <div class="box"><div class="num">01</div><h3>Tu tarifario</h3><p>Precio por tipo de pieza y una tarifa de urgencia para semanas de carrera.</p></div>
+      <div class="box"><div class="num">02</div><h3>Los editables en orden</h3><p>PSD, plantillas y brand kit en Drive. Dejamos por escrito que puedo seguir usándolos.</p></div>
+      <div class="box"><div class="num">03</div><h3>Cerrar lo abierto</h3><p>Hay 16 tareas abiertas en Notion. Definimos cuáles terminas y cuáles se cancelan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-t="Fechas">
+  <div class="in">
+    <div class="kicker">Fechas</div>
+    <h2>Una transición <br>sin sorpresas</h2>
+    <div class="time">
+      <div class="t"><i></i><b>Diciembre</b><h3>Pago fijo normal</h3><p>Cerramos las tareas abiertas.</p></div>
+      <div class="t"><i></i><b>Enero</b><h3>Pago fijo normal</h3><p>Me entregas el tarifario y los editables.</p></div>
+      <div class="t end"><i></i><b>Desde el 1 de febrero</b><h3>Trabajo por proyecto</h3><p>Cada encargo, con su cotización.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-t="Tu turno">
+  <div class="in">
+    <div class="kicker">Tu turno</div>
+    <h2>¿Cómo lo <em>ves tú</em>?</h2>
+    <div class="qs">
+      <p>¿Qué de esto te sirve y qué no?</p>
+      <p>¿Qué tipo de proyectos te interesa más hacer?</p>
+      <p>¿Hay algo que yo no esté viendo?</p>
+    </div>
+    <p class="mut">No hay que decidir nada hoy.</p>
+    <img class="logo" src="assets/logo-blanco.png" alt="Pro Motion Sport Marketing" width="900" height="183">
+  </div>
+</section>
+
+</div>
+
+<div class="bar">
+  <div class="count"><b id="count">01 / 09</b><span id="ttl"></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="navb"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+</div>
+
+<script>
+const track=document.getElementById('track'),slides=[...document.querySelectorAll('.slide')],N=slides.length;
+const dots=document.getElementById('dots'),count=document.getElementById('count'),ttl=document.getElementById('ttl'),prog=document.getElementById('prog');
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+let i=0;
+slides.forEach((s,k)=>{const d=document.createElement('button');d.className='dot';d.title=s.dataset.t;d.setAttribute('aria-label',s.dataset.t);d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){i=Math.max(0,Math.min(N-1,k));track.style.transform='translateX(-'+(i*100)+'vw)';
+  [...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));
+  count.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');ttl.textContent=slides[i].dataset.t;prog.style.width=((i+1)/N*100)+'%';
+  prev.disabled=i===0;next.disabled=i===N-1;
+  slides[i].scrollTop=0;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+next.onclick=()=>go(i+1);prev.onclick=()=>go(i-1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(N-1)});
+let x0=null,y0=null;
+document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(i+(dx<0?1:-1));x0=null},{passive:true});
+window.addEventListener('resize',()=>{track.style.transition='none';go(i);requestAnimationFrame(()=>track.style.transition='')});
+go(Math.max(0,Math.min(N-1,(parseInt(location.hash.slice(1))||1)-1)));
+</script>
+</body>
+</html>
